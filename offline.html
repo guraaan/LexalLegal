@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sin conexión | Pagarés Lexa Legal</title>
+<!-- Página autónoma: se sirve desde la caché en cualquier ruta, así que no depende de archivos externos -->
+<style>
+  :root{--verde:#0f3b2e;--verde-2:#1d5a47;--laton:#b8893b;--fondo:#f3f6f4;--texto:#1b2b27;--suave:#51645e}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:var(--fondo);color:var(--texto);
+       font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  .caja{max-width:30rem;text-align:center;background:#fff;border-radius:24px;padding:2.2rem 1.8rem;box-shadow:0 18px 50px rgba(10,35,28,.12)}
+  h1{font:700 1.8rem Georgia,serif;margin:.8rem 0 .4rem}
+  p{color:var(--suave);margin:0 0 1.2rem}
+  .botones{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+  a,button{font:700 1rem system-ui,sans-serif;border-radius:999px;padding:.75rem 1.3rem;text-decoration:none;cursor:pointer;border:2px solid var(--verde-2)}
+  .primario{background:var(--laton);border-color:var(--laton);color:#1b1407}
+  .sec{background:#fff;color:var(--verde)}
+  .estado{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:700;color:#a3261e;background:#fbe9e7;border-radius:999px;padding:.25rem .8rem}
+  .estado::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+</style>
+</head>
+<body>
+<main class="caja">
+  <svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true">
+    <circle cx="60" cy="48" r="44" fill="#e1ece7"/>
+    <path d="M28 46a46 46 0 0 1 64 0M38 56a32 32 0 0 1 44 0M48 66a18 18 0 0 1 24 0" fill="none" stroke="#1d5a47" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="60" cy="76" r="5" fill="#1d5a47"/>
+    <path d="M30 22 90 82" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <span class="estado">Sin conexión</span>
+  <h1>Esta página aún no está guardada</h1>
+  <p>Sin internet solo se pueden abrir las secciones que ya visitaste. Lo que guardes en formularios se enviará solo cuando vuelva la conexión.</p>
+  <div class="botones">
+    <a class="primario" href="/pagares/index.php">Ir a expedientes</a>
+    <button class="sec" type="button" onclick="location.reload()">Reintentar</button>
+  </div>
+</main>
+<script>addEventListener("online", () => location.reload());</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" role="img" aria-label="Elige una conversación">
+  <circle cx="110" cy="80" r="70" fill="#25d366" opacity=".12"/>
+  <rect x="40" y="38" width="96" height="44" rx="16" fill="#fff" stroke="#0f3b2e" stroke-opacity=".12"/>
+  <path d="M58 82 52 96l18-14" fill="#fff"/>
+  <g stroke="#cfe0d8" stroke-width="6" stroke-linecap="round"><path d="M58 54h60M58 68h38"/></g>
+  <rect x="86" y="82" width="96" height="44" rx="16" fill="#dcf8c6"/>
+  <path d="M162 126l8 14-20-14" fill="#dcf8c6"/>
+  <g stroke="#1d5a47" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"><path d="M104 98h60M104 112h34"/></g>
+  <circle cx="178" cy="44" r="14" fill="#25d366"/>
+  <path d="M171 44l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

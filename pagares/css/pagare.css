@@ -1,0 +1,147 @@
+/* ==========================================================================
+   PAGARÉ FORMITEC P 01
+   Las medidas y posiciones son las del proyecto original (calibradas para
+   imprimir sobre el formato). No cambies cm/px aquí sin volver a calibrar.
+   ========================================================================== */
+
+:where(.pagare-block) *{ box-sizing:border-box; margin:0; padding:0; font-family:Arial,sans-serif; }
+
+/* En pantalla (celular o PC) la hoja se reduce para caber; al imprimir vuelve a 23 cm */
+.pagares{ display:flex; flex-direction:column; align-items:center; gap:1.4rem; padding-bottom:3rem; }
+.pagare-wrap{ max-width:100%; }
+
+.pagare-block{
+    background:#fff;
+    color:#333;
+    width:23cm;
+    height:10.2cm;
+    padding:0.3cm 0.4cm 0.3cm 1.4cm;
+    border-radius:6px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    position:relative;
+    transform-origin:top left;
+}
+
+.pagare-block::before{
+    content:"Formitec® P 01";
+    position:absolute;
+    left:0.3cm;
+    bottom:0.8cm;
+    transform:rotate(-90deg);
+    transform-origin:left bottom;
+    font-size:11px;
+    font-weight:bold;
+    color:#5a7a63;
+}
+
+/* TABLA SUPERIOR */
+.formitec-header-table{ width:100%; border-collapse:collapse; font-size:10px; text-align:center; color:#444; }
+.formitec-header-table td{ border:1px solid #5a7a63; padding:3px; background:#f4f7f5; font-weight:bold; }
+.bg-dark-label{ background:#5a7a63 !important; color:#fff !important; font-size:11px; }
+.row-datos{ height:28px !important; background:#fff !important; }
+
+/* CUERPO DEL TEXTO LEGAL */
+.renglon-legal{ font-size:11.5px; line-height:2.1; color:#333; margin-top:8px; text-align:justify; }
+.linea-decorativa{ border-bottom:1px solid #aaa; display:inline-block; height:14px; position:relative; }
+
+.legal-footer{
+    font-size:7.5px; color:#555; line-height:1.4; margin-top:8px; text-transform:uppercase;
+    border-top:1px solid #5a7a63; padding-top:6px; position:relative;
+}
+
+/* SECCIONES INFERIORES */
+.bottom-grid{ display:grid; grid-template-columns:1.25fr 0.87fr 0.87fr; gap:8px; margin-top:8px; height:3.1cm; }
+.bottom-box{ border:1px solid #5a7a63; border-radius:3px; padding:5px; position:relative; background:#fff; }
+.bottom-box-title{
+    background:#e2eae4; text-align:center; font-weight:bold; font-size:10px; padding:3px;
+    border-bottom:1px solid #5a7a63; margin:-5px -5px 5px -5px;
+}
+.suscriptor-row{ font-size:10px; color:#444; margin-bottom:5px; position:relative; height:16px; }
+.suscriptor-linea{ border-bottom:1px solid #ccc; display:inline-block; position:absolute; bottom:1px; height:14px; }
+.firma-line{
+    position:absolute; bottom:12px; left:10%; width:80%; border-top:1px solid #444;
+    text-align:center; font-size:8px; padding-top:2px;
+}
+
+/* TEXTO VARIABLE (lo que se inyecta desde la base de datos) */
+.v-text{
+    position:absolute; font-weight:bold; font-size:14px; color:#0056b3;
+    font-family:Arial,sans-serif; z-index:10; bottom:-1px;
+}
+
+/* Fila de la tabla */
+.t-no    { left:0.5cm; bottom:4px; }
+.t-lugar { left:50%; transform:translateX(-50%); bottom:4px; }
+.t-dia   { left:50%; transform:translateX(-50%); bottom:4px; }
+.t-mes   { left:50%; transform:translateX(-50%); bottom:4px; }
+.t-ano   { left:50%; transform:translateX(-50%); bottom:4px; }
+.t-monto { left:0.5cm; bottom:4px; font-size:15px; }
+
+/* Campos sobre el párrafo legal */
+.c-abogado{ left:0.2cm; width:8.1cm; text-align:center; bottom:-2px; }
+.c-dia    { left:0in; width:1.0cm; text-align:center; bottom:-2px; }
+.c-mes    { left:0in; width:2.5cm; text-align:center; bottom:-2px; }
+.c-ano    { left:0in; width:1.5cm; text-align:center; bottom:-2px; }
+.c-letras { left:0.2cm; width:17.8cm; text-align:left; font-size:13px; bottom:-2px; }
+
+/* Datos del deudor (abajo) */
+.s-data{ left:0.2cm; font-size:12px; bottom:0px; }
+.nombre-fijo{
+    position:absolute !important; left:0.2cm; bottom:-1px;
+    white-space:nowrap; font-size:9.5px; overflow:visible; text-overflow:unset; max-width:none;
+}
+.bottom-grid .v-text:not(.nombre-fijo),
+.bottom-box .v-text:not(.nombre-fijo),
+.suscriptor-linea .v-text:not(.nombre-fijo){
+    position:static !important; transform:none !important; left:auto !important; bottom:auto !important;
+    display:inline-block; font-size:10px; color:#0056b3; white-space:nowrap;
+}
+
+/* Números intermedios (serie "del … al …" e interés moratorio) */
+.middle-numbers-container{ position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+.v-middle-num{ position:absolute; font-weight:bold; font-size:14px; color:#0056b3; z-index:20; text-align:center; }
+.m-del    { top:4.02cm; left:12.85cm; width:0.8cm; }
+.m-al     { top:4.02cm; left:14.30cm; width:0.8cm; }
+.m-interes{ top:4.18cm; left:15.90cm; width:1.1cm; }
+
+/* ---------- Barra de impresión (solo pantalla) ---------- */
+.barra-impresion{
+    background:var(--blanco); border:1px solid var(--linea); border-radius:var(--radio);
+    padding:1rem 1.2rem; margin-bottom:1.2rem;
+}
+.barra-impresion p{ margin:0 0 .8rem; color:var(--suave); }
+
+/* ---------- IMPRESIÓN ---------- */
+@media print{
+    @page{ margin:0; }
+
+    html, body{ margin:0 !important; padding:0 !important; background:#fff !important; }
+    body{ display:block !important; }
+    .no-imprimir{ display:none !important; }
+    .contenido{ width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+
+    .pagares{ display:block !important; padding:0 !important; }
+    .pagare-wrap{ width:auto !important; height:auto !important; max-width:none !important; }
+
+    .pagare-block{
+        transform:none !important;
+        width:23cm !important;
+        min-height:10.2cm !important;
+        height:auto !important;
+        margin:0 auto !important;
+        padding:0.3cm 0.4cm 0.3cm 1.4cm !important;
+        background:#fff !important;
+        border:1px solid #000 !important;
+        outline:1px solid #000;
+        box-shadow:none !important;
+        overflow:hidden !important;
+        display:inline-block !important;
+        page-break-inside:avoid !important;
+        break-inside:avoid !important;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+    .pagare-wrap:not(:last-child){ page-break-after:always !important; break-after:page !important; }
+
+    .v-text, .v-middle-num{ color:#000 !important; }
+}

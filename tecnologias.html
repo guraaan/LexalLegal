@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tecnologías utilizadas | Lexa Legal</title>
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  table{border-collapse:collapse;width:100%;background:var(--blanco);margin:1rem 0 2rem}
+  th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid rgba(15,59,46,.14);vertical-align:top}
+  th{color:var(--verde-2)}
+  .tabla{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="contenedor seccion">
+  <p><a href="index.html">← Volver al sitio</a></p>
+  <h1>Tecnologías utilizadas</h1>
+  <p>Lexa Legal es una aplicación web progresiva (PWA) construida solo con HTML, CSS, JavaScript y PHP, sin frameworks.</p>
+
+  <h2>Lenguajes</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Tecnología</th><th>Dónde se usa</th></tr></thead>
+    <tbody>
+      <tr><td>HTML5</td><td>Estructura del sitio (<code>index.html</code>, <code>offline.html</code>, <code>manifest-vista.html</code>) y vistas generadas por PHP.</td></tr>
+      <tr><td>CSS3</td><td><code>css/styles.css</code> y <code>pagares/css/*.css</code>: diseño responsivo (Grid, Flexbox, media queries), tema claro/oscuro con variables CSS.</td></tr>
+      <tr><td>JavaScript (ES2020)</td><td>Interactividad, service worker (<code>sw.js</code>), instalación y cola sin conexión (<code>js/pwa.js</code>), reconocimiento de voz del módulo de pagarés.</td></tr>
+      <tr><td>PHP 8 (PDO)</td><td>Backend del sistema de pagarés: <code>pagares/*.php</code>, validación, consultas preparadas y generación de pagarés imprimibles.</td></tr>
+      <tr><td>MySQL / MariaDB</td><td>Base de datos: expedientes, clientes deudores, pagarés y configuración.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>APIs web y herramientas de PWA</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Tecnología</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Web App Manifest</td><td><code>manifest.json</code>: nombre, iconos (192, 512 y maskable), colores, <code>display: standalone</code>, accesos directos y capturas.</td></tr>
+      <tr><td>Service Worker + Cache API</td><td><code>sw.js</code>: precaché de archivos esenciales, red primero para páginas, caché primero para recursos estáticos, página <code>offline.html</code>.</td></tr>
+      <tr><td>IndexedDB</td><td>Cola de formularios enviados sin conexión, que se sincroniza al volver internet.</td></tr>
+      <tr><td>localStorage</td><td>Borradores de formularios y preferencias (tamaño de letra, lectura en voz alta).</td></tr>
+      <tr><td>Web Speech API</td><td>Llenado de formularios por voz.</td></tr>
+      <tr><td>Fetch API / beforeinstallprompt</td><td>Envío de datos pendientes y botón «Instalar app».</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Servidor y herramientas</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Herramienta</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Apache + <code>.htaccess</code></td><td>Redirección forzada a HTTPS, tipos MIME, cabeceras de caché y compresión.</td></tr>
+      <tr><td>InfinityFree</td><td>Hosting con PHP, MySQL y certificado SSL.</td></tr>
+      <tr><td>phpMyAdmin</td><td>Administración e importación de la base de datos.</td></tr>
+      <tr><td>Google Fonts</td><td>Tipografías Fraunces y Figtree (se guardan en caché).</td></tr>
+      <tr><td>Chrome DevTools · Lighthouse</td><td>Pruebas de instalación, service worker, caché y modo sin conexión.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Compatibilidad</h2>
+  <p>Windows, macOS y Android (Chrome, Edge): instalación desde el botón «Instalar app». iOS/iPadOS (Safari): Compartir → «Añadir a pantalla de inicio». También funciona como sitio web normal en cualquier navegador moderno de escritorio o móvil.</p>
+</main>
+<script src="js/pwa.js" defer></script>
+</body>
+</html>

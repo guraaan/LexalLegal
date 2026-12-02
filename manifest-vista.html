@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifest | Lexa Legal</title>
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .iconos{display:flex;flex-wrap:wrap;gap:1.2rem;margin:1rem 0 2rem}
+  .iconos figure{margin:0;text-align:center;font-size:.85rem;color:var(--suave)}
+  .iconos img{background:var(--menta);border-radius:12px;padding:.5rem;max-height:160px;width:auto}
+  table{border-collapse:collapse;width:100%;background:var(--blanco)}
+  th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid rgba(15,59,46,.14);vertical-align:top;word-break:break-word}
+  th{width:11rem;color:var(--verde-2)}
+  .aviso{background:var(--menta);border-left:5px solid var(--laton);padding:1rem;border-radius:10px}
+  pre{overflow-x:auto;background:var(--blanco);padding:1rem;border-radius:10px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main class="contenedor seccion">
+  <p><a href="index.html">← Volver al sitio</a></p>
+  <h1>Manifest de la aplicación</h1>
+  <p>Este archivo describe el nombre, los colores y los iconos de Lexa Legal cuando se instala como aplicación.</p>
+  <div id="aviso" class="aviso" hidden>Abriste el archivo directamente (file://), así que aquí se muestra una copia del manifest. Chrome solo detecta el manifest real en DevTools si abres el sitio desde un servidor local: ejecuta <code>iniciar.bat</code> o usa Live Server.</div>
+  <h2>Imágenes</h2>
+  <div class="iconos" id="iconos"></div>
+  <h2>Datos</h2>
+  <table><tbody id="datos"></tbody></table>
+  <h2>Contenido original</h2>
+  <pre id="crudo"></pre>
+</main>
+<script>
+const COPIA={"id": "./", "name": "Lexa Legal", "short_name": "Lexa Legal", "description": "Despacho de abogados para emprendedores, con sistema de pagarés y deudores.", "lang": "es", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f7f9f8", "theme_color": "#0f3b2e", "categories": ["business", "legal", "productivity"], "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}, {"src": "assets/img/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}], "shortcuts": [{"name": "Pagarés", "url": "./pagares/", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}, {"name": "Ajustes de pagarés", "url": "./pagares/ajustes.php", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}], "orientation": "any", "prefer_related_applications": false, "screenshots": [{"src": "assets/screenshots/escritorio.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Sitio de Lexa Legal en escritorio"}, {"src": "assets/screenshots/movil.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "Sitio de Lexa Legal en móvil"}]};
+function pintar(m){
+  const ic=document.getElementById("iconos");
+  m.icons.forEach(i=>{
+    const f=document.createElement("figure"),im=document.createElement("img");
+    im.src=i.src;im.alt="Icono "+i.sizes;
+    const c=document.createElement("figcaption");c.textContent=i.sizes+" · "+i.purpose;
+    f.append(im,c);ic.append(f);
+  });
+  const tb=document.getElementById("datos");
+  ["name","short_name","description","lang","start_url","display","background_color","theme_color"].forEach(k=>{
+    const tr=document.createElement("tr"),th=document.createElement("th"),td=document.createElement("td");
+    th.textContent=k;td.textContent=m[k];tr.append(th,td);tb.append(tr);
+  });
+  document.getElementById("crudo").textContent=JSON.stringify(m,null,2);
+}
+fetch("manifest.json").then(r=>r.json()).then(pintar).catch(()=>{document.getElementById("aviso").hidden=false;pintar(COPIA)});
+</script>
+</body>
+</html>
